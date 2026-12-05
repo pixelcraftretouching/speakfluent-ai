@@ -1,0 +1,6 @@
+{
+  "name": "KothaCoach — Personal AI English Teacher",
+  "description": "Personal AI English speaking coach with real-time voice conversations, Bengali explanations, grammar & vocabulary lessons, and weekly assessments.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

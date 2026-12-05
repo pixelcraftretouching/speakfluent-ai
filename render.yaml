@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: kothacoach
+    runtime: node
+    region: singapore
+    plan: 0.5c-512mb
+    buildCommand: bun install --frozen-lockfile && bun run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 24.22.1
+      - key: NODE_ENV
+        value: production
+      - key: KOTHACOACH_DATA_DIR
+        value: /var/data
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: LOGIN_EMAIL
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+    disk:
+      name: kothacoach-data
+      mountPath: /var/data
+      sizeGB: 1
